@@ -4,7 +4,6 @@ import {
   Search,
   Wrench,
   Gamepad2,
-  BookOpen,
   ArrowRight,
   HelpCircle,
   Sparkles,
@@ -61,7 +60,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
       </form>
 
       {/* Directory Shortcut Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-10">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left mb-10">
         <div
           onClick={() => onNavigate('all-tools')}
           className="glass-panel p-5 rounded-2xl cursor-pointer hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all group flex items-start gap-4 border border-black/5 dark:border-white/10 shadow-xs"
@@ -94,24 +93,6 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
             </h3>
             <p className="text-xs text-theme-secondary mt-1">
               Play 8 brain & picture puzzle games with 10 difficulty levels and offline progress saving.
-            </p>
-          </div>
-        </div>
-
-        <div
-          onClick={() => onNavigate('study-material')}
-          className="glass-panel p-5 rounded-2xl cursor-pointer hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all group flex items-start gap-4 border border-black/5 dark:border-white/10 shadow-xs"
-        >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-            <BookOpen className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-theme-primary group-hover:text-emerald-500 transition-colors flex items-center gap-1.5">
-              <span>Free Study Material</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </h3>
-            <p className="text-xs text-theme-secondary mt-1">
-              Download open-access study notes and cheat sheets across Science, Math, CS & AI.
             </p>
           </div>
         </div>

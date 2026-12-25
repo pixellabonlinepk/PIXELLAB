@@ -1,8 +1,8 @@
 {
   "short_name": "PIXAL LAB",
   "name": "PIXAL LAB — Every Image. More Possibilities.",
-  "description": "Free in-browser image tools, brain games, and academic study materials with zero server uploads.",
-  "categories": ["photo", "utilities", "productivity", "games", "education"],
+  "description": "Free in-browser image tools and brain games with zero server uploads.",
+  "categories": ["photo", "utilities", "productivity", "games"],
   "icons": [
     {
       "src": "/icon.svg",

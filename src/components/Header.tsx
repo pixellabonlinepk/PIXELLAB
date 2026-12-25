@@ -147,22 +147,6 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               <span>Games & Fun</span>
             </a>
             <a
-              href="/study-material"
-              onClick={(e) => {
-                if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                  e.preventDefault();
-                  onNavigate('study-material');
-                }
-              }}
-              className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap ${
-                currentView === 'study-material'
-                  ? 'bg-white dark:bg-white/15 text-[#1D1D1F] dark:text-white font-semibold shadow-xs'
-                  : 'text-[#6E6E73] dark:text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white font-medium'
-              }`}
-            >
-              Free Study Material
-            </a>
-            <a
               href="/guides"
               onClick={(e) => {
                 if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
@@ -376,22 +360,6 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                         <span className="font-bold">2. Games & Fun</span>
                         <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-400 font-mono">
                           8 Games
-                        </span>
-                      </div>
-                      <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-                    </button>
-                    <button
-                      onClick={() => handleNavClick('study-material')}
-                      className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
-                        currentView === 'study-material'
-                          ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'text-theme-primary hover:bg-black/5 dark:hover:bg-white/10'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold">3. Free Study Material</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 font-mono">
-                          PDFs
                         </span>
                       </div>
                       <ChevronRight className="w-3.5 h-3.5 opacity-60" />
