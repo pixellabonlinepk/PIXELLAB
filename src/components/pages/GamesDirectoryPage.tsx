@@ -3,12 +3,8 @@ import {
   Gamepad2,
   Sparkles,
   Search,
-  Filter,
   Play,
-  Clock,
-  Trophy,
   Brain,
-  ShieldCheck,
   ChevronRight,
   Puzzle,
   Grid3X3,
@@ -16,13 +12,13 @@ import {
   Layers,
   Eye,
   Compass,
+  Swords,
+  Gauge,
+  Gem,
+  Zap,
+  Rocket,
 } from 'lucide-react';
-import {
-  GAMES_CATALOG,
-  GameCategory,
-  GameDifficulty,
-  GameItem,
-} from '../../data/gamesData';
+import { GAMES_CATALOG, GameItem } from '../../data/gamesData';
 
 interface GamesDirectoryPageProps {
   onSelectGame: (slug: string) => void;
@@ -31,302 +27,367 @@ interface GamesDirectoryPageProps {
 
 export const GamesDirectoryPage: React.FC<GamesDirectoryPageProps> = ({
   onSelectGame,
-  onExploreTools,
 }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
+  const [spotlightSlug, setSpotlightSlug] = useState<string>('street-fighter-arena');
+
+  const arcadeGames = useMemo(
+    () => GAMES_CATALOG.filter((g) => g.isNewArcade),
+    []
+  );
+  const classicGames = useMemo(
+    () => GAMES_CATALOG.filter((g) => !g.isNewArcade),
+    []
+  );
+
+  const spotlightGame: GameItem =
+    arcadeGames.find((g) => g.slug === spotlightSlug) || arcadeGames[0];
 
   const CATEGORIES: { id: string; label: string }[] = [
     { id: 'all', label: 'All Games' },
+    { id: 'Arcade & Action', label: 'Arcade & Action' },
     { id: 'Visual & Puzzle', label: 'Visual & Puzzle' },
     { id: 'Logic & Numbers', label: 'Logic & Numbers' },
     { id: 'Classic Casual', label: 'Classic Casual' },
     { id: 'Word & Memory', label: 'Word & Memory' },
   ];
 
-  const DIFFICULTIES: { id: string; label: string }[] = [
-    { id: 'all', label: 'All Levels' },
-    { id: 'Easy', label: 'Easy' },
-    { id: 'Medium', label: 'Medium' },
-    { id: 'Hard', label: 'Hard' },
-    { id: 'Adaptive', label: 'Adaptive' },
-  ];
-
-  // Filter games based on search, category, and difficulty
-  const filteredGames = useMemo(() => {
-    return GAMES_CATALOG.filter((game) => {
-      const matchesCategory =
-        selectedCategory === 'all' || game.category === selectedCategory;
-      const matchesDifficulty =
-        selectedDifficulty === 'all' || game.difficulty === selectedDifficulty;
-
-      const q = searchQuery.trim().toLowerCase();
-      const matchesSearch =
+  const filteredArcade = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return arcadeGames.filter((game) => {
+      const catOk = selectedCategory === 'all' || game.category === selectedCategory;
+      const searchOk =
         !q ||
         game.title.toLowerCase().includes(q) ||
         game.tagline.toLowerCase().includes(q) ||
-        game.shortDescription.toLowerCase().includes(q) ||
-        game.category.toLowerCase().includes(q) ||
-        game.features.some((f) => f.toLowerCase().includes(q));
-
-      return matchesCategory && matchesDifficulty && matchesSearch;
+        game.shortDescription.toLowerCase().includes(q);
+      return catOk && searchOk;
     });
-  }, [searchQuery, selectedCategory, selectedDifficulty]);
+  }, [arcadeGames, searchQuery, selectedCategory]);
 
-  const resetFilters = () => {
-    setSearchQuery('');
-    setSelectedCategory('all');
-    setSelectedDifficulty('all');
-  };
+  const filteredClassic = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return classicGames.filter((game) => {
+      const catOk = selectedCategory === 'all' || game.category === selectedCategory;
+      const searchOk =
+        !q ||
+        game.title.toLowerCase().includes(q) ||
+        game.tagline.toLowerCase().includes(q) ||
+        game.shortDescription.toLowerCase().includes(q);
+      return catOk && searchOk;
+    });
+  }, [classicGames, searchQuery, selectedCategory]);
 
-  // Helper to render game card icon
   const renderCardIcon = (iconName: string) => {
     switch (iconName) {
+      case 'Swords':
+        return <Swords className="w-5 h-5" />;
+      case 'Gauge':
+        return <Gauge className="w-5 h-5" />;
+      case 'Gem':
+        return <Gem className="w-5 h-5" />;
+      case 'Zap':
+        return <Zap className="w-5 h-5" />;
+      case 'Rocket':
+        return <Rocket className="w-5 h-5" />;
       case 'Puzzle':
-        return <Puzzle className="w-6 h-6" />;
+        return <Puzzle className="w-5 h-5" />;
       case 'Grid3X3':
-        return <Grid3X3 className="w-6 h-6" />;
+        return <Grid3X3 className="w-5 h-5" />;
       case 'Sparkles':
-        return <Sparkles className="w-6 h-6" />;
+        return <Sparkles className="w-5 h-5" />;
       case 'X':
-        return <XIcon className="w-6 h-6" />;
+        return <XIcon className="w-5 h-5" />;
       case 'Layers':
-        return <Layers className="w-6 h-6" />;
+        return <Layers className="w-5 h-5" />;
       case 'Eye':
-        return <Eye className="w-6 h-6" />;
+        return <Eye className="w-5 h-5" />;
       case 'Search':
-        return <Search className="w-6 h-6" />;
+        return <Search className="w-5 h-5" />;
       case 'Compass':
-        return <Compass className="w-6 h-6" />;
+        return <Compass className="w-5 h-5" />;
       default:
-        return <Gamepad2 className="w-6 h-6" />;
+        return <Gamepad2 className="w-5 h-5" />;
     }
   };
 
   return (
-    <div className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* 1. HERO HEADER */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-3.5 glass-panel text-indigo-500 border border-indigo-500/20 shadow-xs">
-          <Gamepad2 className="w-3.5 h-3.5" />
-          <span>Section 2: Games & Fun</span>
-        </div>
+    <div className="bg-[#090B10] text-slate-100 min-h-[calc(100vh-4rem)]">
+      <div className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Featured Dark Gaming Hero Spotlight */}
+        <section className="relative rounded-3xl overflow-hidden border border-white/10 bg-slate-900 mb-10 shadow-2xl">
+          <div className={`relative min-h-[340px] sm:min-h-[400px] bg-gradient-to-br ${spotlightGame.color}`}>
+            {spotlightGame.thumbnail && (
+              <img
+                src={spotlightGame.thumbnail}
+                alt={`${spotlightGame.title} featured artwork`}
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#090B10] via-[#090B10]/80 to-[#090B10]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090B10] via-transparent to-transparent" />
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-theme-primary mb-3.5 tracking-tight [text-wrap:balance]">
-          Free Online{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500">
-            Games & Fun
-          </span>
-        </h1>
+            <div className="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col justify-end min-h-[340px] sm:min-h-[400px] max-w-2xl">
+              <div className="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-2">
+                <Gamepad2 className="w-4 h-4" />
+                <span>PIXAL LAB Arcade</span>
+              </div>
 
-        <p className="text-xs sm:text-sm text-theme-secondary max-w-2xl mx-auto leading-relaxed">
-          Play 8 browser-based games designed to sharpen spatial cognition, deduction, vocabulary, and visual memory. 100% free with zero downloads, zero ads, and zero server uploads.
-        </p>
+              <h1 className="text-3xl sm:text-5xl font-black font-display text-white tracking-tight leading-[1.08] mb-3">
+                {spotlightGame.title}
+              </h1>
 
-        {/* Feature Highlights Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-5 text-[11px] font-semibold text-theme-muted">
-          <span className="px-3 py-1 rounded-full glass-panel flex items-center gap-1.5">
-            <Brain className="w-3 h-3 text-indigo-500" />
-            <span>Brain Training & Logic</span>
-          </span>
-          <span className="px-3 py-1 rounded-full glass-panel flex items-center gap-1.5">
-            <Clock className="w-3 h-3 text-cyan-500" />
-            <span>Instant In-Browser Play</span>
-          </span>
-          <span className="px-3 py-1 rounded-full glass-panel flex items-center gap-1.5">
-            <ShieldCheck className="w-3 h-3 text-emerald-500" />
-            <span>No Account Required</span>
-          </span>
-        </div>
-      </div>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-xl">
+                {spotlightGame.shortDescription}
+              </p>
 
-      {/* 2. SEARCH & FILTER CONTROLS BAR */}
-      <div className="glass-panel p-4 sm:p-5 rounded-2xl mb-8 border border-black/5 dark:border-white/10 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        {/* Search Input */}
-        <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-theme-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search games by title, rules, or keywords..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-black/5 dark:bg-white/10 text-theme-primary placeholder:text-theme-muted focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all border-none"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-theme-muted hover:text-theme-primary text-xs"
-            >
-              Clear
-            </button>
-          )}
-        </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onSelectGame(spotlightGame.slug)}
+                  className="px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-sm font-extrabold flex items-center gap-2 shadow-lg shadow-cyan-500/25 active:scale-95 transition-all cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>Play Now</span>
+                </button>
+                <span className="text-xs text-slate-300">
+                  {spotlightGame.difficulty} · {spotlightGame.playerMode} · {spotlightGame.estimatedMinutes}
+                </span>
+              </div>
+            </div>
+          </div>
 
-        {/* Category & Difficulty Filters */}
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {/* Category Dropdown/Pills */}
-          <div className="flex items-center gap-1 overflow-x-auto apple-segmented p-1 rounded-full max-w-full">
+          {/* Interactive 5-Game Switcher Bar */}
+          <div className="bg-slate-950/95 border-t border-white/10 p-2.5 sm:p-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {arcadeGames.map((game) => {
+              const active = game.slug === spotlightGame.slug;
+              return (
+                <button
+                  key={game.id}
+                  type="button"
+                  onClick={() => setSpotlightSlug(game.slug)}
+                  className={`flex items-center gap-2.5 p-2 rounded-xl text-left border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-slate-800 border-cyan-400/60 text-white'
+                      : 'bg-slate-900/60 border-transparent text-slate-400 hover:text-white hover:bg-slate-800/60'
+                  }`}
+                >
+                  <div className={`w-9 h-9 rounded-lg bg-gradient-to-tr ${game.color} text-white flex items-center justify-center shrink-0`}>
+                    {renderCardIcon(game.icon)}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold truncate">{game.title}</div>
+                    <div className="text-[10px] text-slate-400 truncate">{game.badge}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Search & Filter Toolbar */}
+        <div className="bg-slate-900/80 border border-white/10 p-3.5 sm:p-4 rounded-2xl mb-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search arcade & puzzle games..."
+              className="w-full pl-10 pr-14 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-950 border border-white/10 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat.id
-                    ? 'bg-white dark:bg-white/15 text-theme-primary shadow-xs'
-                    : 'text-theme-muted hover:text-theme-primary'
+                    ? 'bg-cyan-500 text-slate-950 font-bold'
+                    : 'bg-slate-950/70 text-slate-300 hover:bg-slate-800 border border-white/10'
                 }`}
               >
                 {cat.label}
               </button>
             ))}
           </div>
-
-          {/* Difficulty Filter Dropdown */}
-          <div className="relative">
-            <select
-              value={selectedDifficulty}
-              onChange={(e) => setSelectedDifficulty(e.target.value)}
-              aria-label="Filter by difficulty"
-              className="px-3 py-1.5 rounded-full text-xs font-semibold glass-panel text-theme-primary border-none focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
-            >
-              {DIFFICULTIES.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.label}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
-      </div>
 
-      {/* 3. GAMES GRID */}
-      {filteredGames.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredGames.map((game) => (
-            <div
-              key={game.id}
-              onClick={() => onSelectGame(game.slug)}
-              className="glass-panel rounded-2xl p-5 border border-black/5 dark:border-white/10 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group shadow-sm hover:shadow-md"
-            >
+        {/* 5 Featured Arcade Games */}
+        {filteredArcade.length > 0 && (
+          <section className="mb-14">
+            <div className="flex items-end justify-between mb-6 gap-4">
               <div>
-                {/* Top Badge Row */}
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider">
-                    {game.category}
-                  </span>
-                  {game.badge && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
-                      {game.badge}
-                    </span>
-                  )}
-                </div>
-
-                {/* Game Icon & Gradient Accent */}
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${game.color} text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform`}
-                >
-                  {renderCardIcon(game.icon)}
-                </div>
-
-                {/* Game Title & Description */}
-                <h2 className="text-base sm:text-lg font-bold font-display text-theme-primary group-hover:text-indigo-500 transition-colors mb-1.5">
-                  {game.title}
+                <h2 className="text-2xl sm:text-3xl font-black font-display text-white tracking-tight">
+                  Featured Arcade Games
                 </h2>
-                <p className="text-xs text-theme-secondary leading-relaxed line-clamp-3 mb-4">
-                  {game.shortDescription}
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Instant browser play on desktop and mobile. No downloads or sign-in required.
                 </p>
               </div>
+              <span className="hidden sm:inline text-xs font-mono text-slate-400 tabular-nums">
+                {filteredArcade.length} titles
+              </span>
+            </div>
 
-              <div>
-                {/* Metadata Row */}
-                <div className="flex items-center justify-between text-[11px] text-theme-muted border-t border-black/5 dark:border-white/10 pt-3 mb-4">
-                  <span>Level: {game.difficulty}</span>
-                  <span>{game.playerMode}</span>
-                </div>
-
-                {/* Play Button */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectGame(game.slug);
-                  }}
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all flex items-center justify-center gap-1.5 shadow-sm group-hover:shadow-indigo-500/25 active:scale-95"
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredArcade.map((game) => (
+                <article
+                  key={game.id}
+                  onClick={() => onSelectGame(game.slug)}
+                  className="bg-slate-900/90 border border-white/10 hover:border-cyan-400/50 rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-all duration-200 group flex flex-col justify-between shadow-lg hover:shadow-cyan-500/10"
                 >
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Play Now</span>
-                </button>
-              </div>
+                  <div>
+                    <div className={`relative aspect-video bg-gradient-to-br ${game.color} overflow-hidden`}>
+                      {game.thumbnail && (
+                        <img
+                          src={game.thumbnail}
+                          alt={`${game.title} game cover`}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+                    </div>
+
+                    <div className="p-5">
+                      <div className="text-[11px] font-semibold text-cyan-400 mb-1.5 flex items-center justify-between">
+                        <span>{game.badge || game.category}</span>
+                        <span className="text-slate-400">{game.playerMode}</span>
+                      </div>
+
+                      <h3 className="text-lg font-extrabold font-display text-white group-hover:text-cyan-300 transition-colors mb-1.5">
+                        {game.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-2">
+                        {game.shortDescription}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-slate-400 font-mono">
+                      {game.difficulty} · {game.estimatedMinutes}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectGame(game.slug);
+                      }}
+                      className="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Play Now</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
-          ))}
-        </div>
-      ) : (
-        /* Empty State */
-        <div className="text-center py-12 sm:py-16 glass-panel rounded-3xl border border-black/5 dark:border-white/10 max-w-xl mx-auto px-6">
-          <div className="w-12 h-12 rounded-full bg-black/5 dark:bg-white/10 text-theme-muted mx-auto flex items-center justify-center mb-3">
-            <Search className="w-6 h-6" />
+          </section>
+        )}
+
+        {/* Preserved Classic Puzzle & Brain Games */}
+        {filteredClassic.length > 0 && (
+          <section className="mb-14">
+            <div className="flex items-end justify-between mb-6 gap-4">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold font-display text-white tracking-tight flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-indigo-400" />
+                  <span>Classic Puzzle & Brain Games</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Strategy, memory, number logic, and visual puzzle favorites.
+                </p>
+              </div>
+              <span className="hidden sm:inline text-xs font-mono text-slate-400 tabular-nums">
+                {filteredClassic.length} titles
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {filteredClassic.map((game) => (
+                <article
+                  key={game.id}
+                  onClick={() => onSelectGame(game.slug)}
+                  className="bg-slate-900/75 border border-white/10 hover:border-indigo-400/50 rounded-2xl p-5 cursor-pointer hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-semibold text-indigo-300">
+                        {game.category}
+                      </span>
+                      <span className="text-[11px] text-slate-500">{game.difficulty}</span>
+                    </div>
+
+                    <div
+                      className={`w-11 h-11 rounded-xl bg-gradient-to-tr ${game.color} text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform`}
+                    >
+                      {renderCardIcon(game.icon)}
+                    </div>
+
+                    <h3 className="text-base font-bold font-display text-white group-hover:text-indigo-300 transition-colors mb-1.5">
+                      {game.title}
+                    </h3>
+                    <p className="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4">
+                      {game.shortDescription}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectGame(game.slug);
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Play Now</span>
+                    <ChevronRight className="w-3.5 h-3.5 opacity-80" />
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Empty Search State */}
+        {filteredArcade.length === 0 && filteredClassic.length === 0 && (
+          <div className="text-center py-14 bg-slate-900/70 rounded-3xl border border-white/10 max-w-lg mx-auto px-6">
+            <Search className="w-8 h-8 text-slate-500 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-white mb-1">No games found</h3>
+            <p className="text-xs text-slate-400 mb-4">
+              Try clearing your search term or selecting another category.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              className="px-5 py-2.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer"
+            >
+              Show All Games
+            </button>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-theme-primary mb-1">
-            No games found
-          </h3>
-          <p className="text-xs text-theme-secondary mb-4">
-            We couldn't find any games matching "{searchQuery}". Try searching for another keyword or clearing your filters.
-          </p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs hover:bg-indigo-700 transition-all"
-          >
-            Clear All Filters
-          </button>
-        </div>
-      )}
-
-      {/* 4. BRAIN TRAINING & REASONING BENEFITS ACCORDION */}
-      <div className="mt-16 glass-panel p-6 sm:p-8 rounded-3xl border border-black/5 dark:border-white/10">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-xl sm:text-2xl font-bold font-display text-theme-primary mb-2 text-center">
-            Cognitive Benefits of Visual & Logic Games
-          </h2>
-          <p className="text-xs sm:text-sm text-theme-secondary text-center mb-8">
-            Regular engagement with spatial puzzles and deduction challenges stimulates neural plasticity and working memory.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="space-y-1.5">
-              <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-2">
-                <Brain className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-theme-primary">Deductive Logic</h3>
-              <p className="text-xs text-theme-muted leading-relaxed">
-                Games like Sudoku and Tic-Tac-Toe require systematic elimination and prospective planning, strengthening prefrontal cortex problem-solving circuits.
-              </p>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-2">
-                <Eye className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-theme-primary">Visual-Spatial Memory</h3>
-              <p className="text-xs text-theme-muted leading-relaxed">
-                Sliding puzzles, Jigsaw assemblies, and Memory Match enhance mental rotation, spatial anchoring, and rapid pattern synthesis.
-              </p>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-2">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-theme-primary">Focused Attention</h3>
-              <p className="text-xs text-theme-muted leading-relaxed">
-                Word Search and Spot the Difference train sustained selective visual attention, suppressing distracting peripheral stimuli.
-              </p>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

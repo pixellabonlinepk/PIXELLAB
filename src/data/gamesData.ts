@@ -1,7 +1,14 @@
 // PIXAL LAB — Games & Fun Data Registry
 // High-quality catalog with metadata, instructions, rules, tips, and SEO configurations.
 
+import streetFighterCover from '../assets/images/street_fighter_arena_1798170859462.jpg';
+import neonRacingCover from '../assets/images/neon_racing_cover_1798170859172.jpg';
+import jewelMatchCover from '../assets/images/jewel_match_quest_1798170858900.jpg';
+import cyberRunnerCover from '../assets/images/cyber_runner_cover_1798170860930.jpg';
+import spaceShooterCover from '../assets/images/space_shooter_cover_1798170858491.jpg';
+
 export type GameCategory =
+  | 'Arcade & Action'
   | 'Visual & Puzzle'
   | 'Logic & Numbers'
   | 'Classic Casual'
@@ -20,6 +27,8 @@ export interface GameItem {
   badge?: string;
   icon: string; // Lucide icon identifier
   color: string; // Tailwind gradient
+  thumbnail?: string; // Bundled cover image asset
+  isNewArcade?: boolean;
   shortDescription: string;
   longDescription: string;
   features: string[];
@@ -32,6 +41,231 @@ export interface GameItem {
 }
 
 export const GAMES_CATALOG: GameItem[] = [
+  {
+    id: 'street-fighter-arena',
+    slug: 'street-fighter-arena',
+    title: 'Street Fighter Arena',
+    tagline: 'Fast 2.5D arcade fighting with two original fighters and special moves',
+    category: 'Arcade & Action',
+    difficulty: 'Adaptive',
+    playerMode: 'Solo vs AI',
+    badge: 'Arcade Fighter',
+    icon: 'Swords',
+    color: 'from-rose-600 to-orange-500',
+    thumbnail: streetFighterCover,
+    isNewArcade: true,
+    shortDescription:
+      'Step into vibrant rooftop and harbor arenas. Battle a reactive AI rival using punches, kicks, jumps, guard blocks, and charged special attacks.',
+    longDescription:
+      'Street Fighter Arena delivers responsive 2.5D arcade combat directly inside your browser. Choose between Kairo, a balanced martial artist armed with ember wave projectiles, and Vex, an agile striker specializing in thunder dash combos. Battle across three atmospheric arenas in best-of-three rounds.',
+    features: [
+      'Two playable original fighters: Kairo (Balanced) and Vex (Agile)',
+      'Three selectable arenas: Rooftop Dojo, Sunset Pier, and Midnight Courtyard',
+      'Best-of-three round combat with health bars, timer, and special meter',
+      'Smooth procedural fighter animations, hit sparks, and impact screen shake',
+      'Full keyboard bindings and responsive on-screen touch controls',
+    ],
+    howToPlay: [
+      'Pick your fighter (Kairo or Vex) and select your preferred arena.',
+      'PC controls: A / D move left & right, W jumps, S blocks, J punches, K kicks, and L unleashes your Special Attack.',
+      'Mobile controls: Use the virtual joystick to move and tap the labeled Punch, Kick, Special, Block, and Jump buttons.',
+      'Land hits or block enemy attacks to fill your Special energy meter.',
+    ],
+    rules: [
+      'Matches are played as best of 3 rounds against the computer opponent.',
+      'Each round lasts 99 seconds; deplete the rival health bar or hold more HP when time expires to win.',
+      'Landing or blocking attacks fills your Special energy gauge.',
+    ],
+    tips: [
+      'Hold Block when the opponent lunges forward to cut incoming damage drastically.',
+      'Mix quick punches with jump kicks to break through your rival guard.',
+      'Save Kairo’s ember wave for mid-range pressure and Vex’s thunder dash to punish missed swings.',
+    ],
+    seoTitle: 'Street Fighter Arena | Free 2.5D Arcade Fighting Game | PIXAL LAB',
+    seoDescription:
+      'Play Street Fighter Arena free in your browser. Pick between Kairo and Vex, fight across 3 arenas with special moves, blocking, and AI battles on PIXAL LAB.',
+    estimatedMinutes: '3-6 min',
+  },
+  {
+    id: 'neon-racing',
+    slug: 'neon-racing',
+    title: 'Neon Racing',
+    tagline: 'High-speed pseudo-3D night racing across glowing highway circuits',
+    category: 'Arcade & Action',
+    difficulty: 'Medium',
+    playerMode: 'Solo Player',
+    badge: '3D Arcade Racer',
+    icon: 'Gauge',
+    color: 'from-cyan-500 to-fuchsia-600',
+    thumbnail: neonRacingCover,
+    isNewArcade: true,
+    shortDescription:
+      'Drift around sweeping curves in three custom sports cars across three neon-lit tracks. Dodge traffic, trigger nitro boosts, and chase record distance.',
+    longDescription:
+      'Neon Racing uses a custom pseudo-3D perspective road engine running smoothly at 60 FPS on HTML5 Canvas. Pick from three distinct supercars with tuned speed, handling, and boost stats, then race through Midnight Expressway, Twilight Coast, and Obsidian Canyon.',
+    features: [
+      'Three selectable supercars: Apex GT, Pulse R8, and Viper X with unique stats',
+      'Three atmospheric racing tracks with dynamic curves, elevation, and skyline parallax',
+      'Real-time speedometer (KM/H), distance counter, combo multiplier, and shield lives',
+      'Turbo nitro boost with speed lines and drifting audio feedback',
+      'Desktop keyboard controls plus responsive mobile steering and boost buttons',
+    ],
+    howToPlay: [
+      'Choose your car and racing track from the garage launch screen.',
+      'PC controls: Left/Right Arrows steer, Up Arrow accelerates, Down Arrow brakes, and Space fires Nitro Boost.',
+      'Mobile controls: Hold the Left/Right steering buttons, Gas (Accelerate), Brake, and Nitro buttons.',
+      'Weave past rival traffic to build near-miss score multipliers and refill your nitro gauge.',
+    ],
+    rules: [
+      'You start every race with 3 shield hits; colliding with traffic costs one shield and slows your speed.',
+      'Leaving the paved asphalt slows your car rapidly until you steer back onto the track.',
+      'Your race ends when all 3 shields are depleted—beat your saved personal best score.',
+    ],
+    tips: [
+      'Look far down the horizon curve so you can lean into turns early without clipping the shoulder.',
+      'Near-misses at high speed refill your nitro gauge and award extra score multipliers.',
+      'Use the agile Pulse R8 on twisty Obsidian Canyon and the fast Viper X on Midnight Expressway.',
+    ],
+    seoTitle: 'Neon Racing | Free 3D-Style Arcade Car Racing Game | PIXAL LAB',
+    seoDescription:
+      'Play Neon Racing free online on PIXAL LAB. Choose from 3 cars and 3 neon tracks, dodge traffic at high speed, trigger nitro boost, and play on desktop or mobile.',
+    estimatedMinutes: '2-8 min',
+  },
+  {
+    id: 'jewel-match-quest',
+    slug: 'jewel-match-quest',
+    title: 'Jewel Match Quest',
+    tagline: 'Cascade vibrant gems, unleash special tiles, and beat 10 handcrafted levels',
+    category: 'Arcade & Action',
+    difficulty: 'Adaptive',
+    playerMode: 'Solo Player',
+    badge: 'Match-3 Puzzle',
+    icon: 'Gem',
+    color: 'from-violet-500 to-amber-500',
+    thumbnail: jewelMatchCover,
+    isNewArcade: true,
+    shortDescription:
+      'Swap sparkling faceted gemstones to create explosive match-3 chains, forge line and bomb jewels, and clear target scores across 10 escalating levels.',
+    longDescription:
+      'Jewel Match Quest pairs crisp, jewel-crafted visuals with responsive drag, swipe, and click-to-swap gameplay. Six distinct gem shapes and colors ensure effortless readability while cascading combos, line-clearing runes, radial blast gems, and prism stars deliver thrilling chain reactions.',
+    features: [
+      '10 progressive quest levels with rising score targets and move limits',
+      '6 distinctly shaped and colored faceted gemstones for instant clarity',
+      'Special gems: Line Beam (match 4), Nova Bomb (L/T shape), and Prism Star (match 5)',
+      'Smooth drag/swipe and tap-to-swap controls with auto-shuffle and idle hints',
+      'Particle bursts, cascading combo multipliers, and pitch-escalating Web Audio chimes',
+    ],
+    howToPlay: [
+      'Mobile controls: Tap two adjacent gems or swipe directly across tiles to swap them.',
+      'PC controls: Click adjacent gems with the mouse, or navigate with Arrow keys and press Enter or Space to select and swap.',
+      'Create 4-in-a-row, L/T-shape, or 5-in-a-row matches to forge Line Beams, Nova Bombs, and Prism Stars.',
+      'Reach the target score before running out of moves to unlock the next level.',
+    ],
+    rules: [
+      'Only swaps that create a valid match (or trigger a Prism Star) are accepted.',
+      'Every valid swap consumes 1 move; cascading chain reactions happen automatically for free.',
+      'If no valid swaps remain on the grid, the board automatically shuffles at no move cost.',
+    ],
+    tips: [
+      'Prioritize matches near the bottom of the board to trigger more cascading gravity combos.',
+      'Swap a Prism Star with the most common gem color on the board for massive point bursts.',
+      'Save special gems until you can combine them directly next to a high-value cluster.',
+    ],
+    seoTitle: 'Jewel Match Quest | Free Match-3 Gem Puzzle Game | PIXAL LAB',
+    seoDescription:
+      'Play Jewel Match Quest online for free. Swap colorful gems, craft bomb and prism specials, rack up huge combos, and conquer 10 match-3 levels on PIXAL LAB.',
+    estimatedMinutes: '3-10 min',
+  },
+  {
+    id: 'cyber-runner',
+    slug: 'cyber-runner',
+    title: 'Cyber Runner',
+    tagline: 'Sprint across dusk skybridges, dodge drones, and collect power-ups',
+    category: 'Arcade & Action',
+    difficulty: 'Medium',
+    playerMode: 'Solo Player',
+    badge: 'Endless Runner',
+    icon: 'Zap',
+    color: 'from-sky-500 to-indigo-600',
+    thumbnail: cyberRunnerCover,
+    isNewArcade: true,
+    shortDescription:
+      'Race at breakneck pace across a towering futuristic skyline. Double-jump laser barriers, slide under patrol drones, and grab magnets, shields, and coin multipliers.',
+    longDescription:
+      'Cyber Runner drops you onto a high-altitude skybridge with layered parallax cityscapes, atmospheric haze, and escalating obstacle choreography. Master tight double-jumps and quick power-slides to string together coins, activate shields, and set lasting distance records.',
+    features: [
+      'Smooth high-FPS Canvas runner with multi-layer futuristic skyline parallax',
+      'Responsive double-jump and fast power-slide movement with tight hitboxes',
+      'Three game-changing power-ups: Coin Magnet, Energy Shield, and 2x Score Multiplier',
+      'Escalating speed phases featuring laser barriers, plasma hurdles, and overhead drones',
+      'Keyboard, swipe gesture, and dedicated mobile Jump/Slide buttons',
+    ],
+    howToPlay: [
+      'PC controls: Left/Right Arrows switch lanes, Up Arrow or W jumps (double-jump supported), Down Arrow or S slides, and Space pauses.',
+      'Mobile controls: Swipe left/right to switch lanes, swipe up to jump, swipe down to slide, or use the optional on-screen buttons.',
+      'Dodge laser barriers by switching lanes or jumping, and duck beneath patrol drones by sliding.',
+      'Collect coins and Shield, Magnet, and 2x Score power-ups to push your personal best.',
+    ],
+    rules: [
+      'Your runner accelerates gradually as distance climbs, raising both risk and coin value.',
+      'An active Energy Shield absorbs one obstacle collision and clears nearby hazards.',
+      'Without a shield, hitting a barrier or drone ends the run immediately.',
+    ],
+    tips: [
+      'Tap Jump lightly for low hurdles so you land sooner and stay ready for overhead drones.',
+      'Press Slide while in mid-air to drop swiftly back down to the deck.',
+      'Magnet and 2x Multiplier stack brilliantly along dense coin arcs.',
+    ],
+    seoTitle: 'Cyber Runner | Free Futuristic Endless Runner Game | PIXAL LAB',
+    seoDescription:
+      'Play Cyber Runner free in your browser on PIXAL LAB. Double-jump barriers, slide under drones, collect coins and shields, and chase your high score.',
+    estimatedMinutes: '2-7 min',
+  },
+  {
+    id: 'space-shooter',
+    slug: 'space-shooter',
+    title: 'Space Shooter',
+    tagline: 'Pilot your starfighter through enemy fleets, power-ups, and sector bosses',
+    category: 'Arcade & Action',
+    difficulty: 'Hard',
+    playerMode: 'Solo Player',
+    badge: 'Space Arcade',
+    icon: 'Rocket',
+    color: 'from-blue-600 to-cyan-400',
+    thumbnail: spaceShooterCover,
+    isNewArcade: true,
+    shortDescription:
+      'Command a nimble star interceptor across deep-space sectors. Blast scout waves, armored gunships, and massive dreadnought bosses while upgrading your weapons.',
+    longDescription:
+      'Space Shooter delivers crisp vertical arcade combat set against drifting starfields and distant nebulae. Pilot with fluid keyboard or pointer/touch steering, automatically unleash twin lasers, collect weapon and shield upgrades, and conquer five escalating stages crowned by multi-phase bosses.',
+    features: [
+      'Five escalating stages culminating in tough dreadnought boss battles',
+      'Four distinct enemy classes: Scouts, Zigzag Raiders, Heavy Gunships, and Sector Bosses',
+      'Collectible power-ups: Spread Cannon, Rapid Fire, and Hull Shield Repair',
+      'Fluid keyboard controls plus direct mouse/touch drag steering with auto-fire',
+      'Vibrant explosion particles, thruster plumes, screen shake, and saved high score',
+    ],
+    howToPlay: [
+      'PC controls: Move with Arrow Keys or WASD, fire lasers with Space, and unleash the EMP Special Weapon with Shift.',
+      'Mobile controls: Pilot smoothly with the virtual joystick and tap the Fire and Special Weapon buttons.',
+      'Collect falling energy capsules to unlock wider laser spreads, faster shots, and hull repairs.',
+      'Survive enemy waves and defeat the Dreadnought boss at the end of each stage to advance.',
+    ],
+    rules: [
+      'Every enemy shot or collision damages your hull HP; shields regenerate only through repair drops.',
+      'Defeating enemies builds combo score bonuses and drops occasional upgrade capsules.',
+      'Clearing all 5 stages completes the campaign with a Victory celebration and score bonus.',
+    ],
+    tips: [
+      'Stay near the lower-third center of the screen so you have maximum reaction time for enemy volleys.',
+      'Focus down Heavy Gunships quickly before their twin plasma fans fill the lane.',
+      'Pick up Spread Cannon capsules whenever available to sweep wide formations effortlessly.',
+    ],
+    seoTitle: 'Space Shooter | Free Arcade Starfighter Game | PIXAL LAB',
+    seoDescription:
+      'Play Space Shooter online free on PIXAL LAB. Battle alien fleets across 5 stages, upgrade lasers, defeat bosses, and play with keyboard, mouse, or touch.',
+    estimatedMinutes: '3-10 min',
+  },
   {
     id: 'sliding-picture-puzzle',
     slug: 'sliding-picture-puzzle',
